@@ -2,7 +2,7 @@
 // Sets, cast, then one shot() per picture. The spoken script is the shots' `line` strings joined in order.
 import { start, shot, frame, LIGHTS } from './core.js';
 import { makeAvatar, FACES } from './avatar.js';
-import { SETS, room, TEX, counter, door, chair, desk, sky, plant, bookshelf, windowPane } from './sets.js';
+import { SETS, room, TEX, counter, door, chair, desk, sky, plant, bookshelf, windowPane, sofa, rug } from './sets.js';
 import { makeSparkles, makeBulb, makePuff, makeEmote } from './fx.js';
 import { remap, E, lerp, box, at, grp, sign } from './util.js';
 
@@ -46,8 +46,9 @@ start(() => {
   const ROWS = [-1, -6.5], COLS = [-9, -3, 3, 9], seat = (c, r) => [COLS[c], ROWS[r] - 1.9];
   for (const z of ROWS) for (const x of COLS) cls.group.add(at(desk('#e2b36b'), x, 0, z), at(chair('#2b7de0'), x, 0, z - 1.9));
 
-  const living = SETS.livingRoom(); living.light = 'dawn';
-  living.group.add(at(door('', '#b9783f'), 13, 0, -5.9));
+  const living = { group: room({ floorTex: TEX.wood('#c98f52'), tile: 6, wallColor: '#f6e4c8', trim: '#ffffff', trimY: 0.6, w: 34, d: 24, lights: 1 }), light: 'dawn' };
+  living.group.add(at(sofa(), -6, 0, -3.6), at(rug(11, 6, '#9fd3c7'), -6, 0, 2), at(plant(), -14, 0, -4.6), at(windowPane(6, 5, '#ffcf9a'), 2, 7.4, -5.85),
+    at(sign('HOME\nSWEET\nHOME', 3, 3, { bg: '#fff', fg: '#e8632b', border: '#b9783f' }), -6, 9, -5.85), at(door('', '#b9783f'), 10, 0, -5.9));
 
   // ── cast: identical options in every set
   const OPT = {
@@ -127,7 +128,7 @@ start(() => {
     act(lt, c) { statues(c.t); leoSit('frozen'); } });
   shot({ line: 'there was the real Leo.', set: cls, sfx: [['pop', 'real', 0.7]], cam: frame(LX, LZ, { size: 'face', side: -6, push: 0.06 }),
     act(lt, c) { statues(c.t); leoSit('frozen'); } });
-  shot({ line: 'I shook him and whispered, Leo, wake up!', set: cls, sfx: [['thud', 'shook', 0.6], ['pop', 'wake']], cam: frame(LX + 1.5, LZ, { size: 'medium', side: 18, dist: 1.1 }),
+  shot({ line: 'I shook him and whispered, Leo, wake up!', set: cls, sfx: [['thud', 'shook', 0.6], ['pop', 'wake']], cam: frame(LX + 1.5, LZ, { size: 'medium', side: -22, dist: 1.1 }),
     act(lt, c) { statues(c.t); const l = leoSit('frozen'); if (lt > c.w('shook') && lt < c.w('whispered')) { l.root.position.x += Math.sin(c.t * 40) * 0.14; l.head.rotation.z = Math.sin(c.t * 34) * 0.12; }
       C.jake.reset().place(JX, JZ, -Math.PI / 2).pose('reach', 0.55).setFace(lt < c.w('leo') ? 'worried' : 'say').idle(c.t); if (lt > c.w('leo')) C.jake.talk(c.t); } });
   shot({ line: 'His eyes opened.', set: cls, sfx: [['pop', 'opened']], cam: frame(LX, LZ, { size: 'face', side: 10, push: 0.07 }),
@@ -136,11 +137,11 @@ start(() => {
     act(lt, c) { statues(c.t); leoSit(lt < c.w('jake') ? 'worried' : 'say', c.t).talk(c.t, lt > c.w('jake') ? 0.7 : 0); if (lt > c.w('copies')) C.leo.pose({ aR: [70, 0] }, remap(lt, c.w('copies'), c.w('copies') + 0.15)); } });
   shot({ line: 'I turned around.', set: cls, sfx: [['whoosh', 'turned', 0.6]], cam: frame(JX, JZ, { size: 'close', side: -8 }),
     act(lt, c) { statues(c.t); const k = E.out(remap(lt, c.w('turned'), c.w('turned') + 0.35)); C.jake.reset().place(JX, JZ, lerp(-Math.PI / 2, 0.15, k)).setFace(k < 1 ? 'worried' : 'shock').idle(c.t); } });
-  shot({ line: 'The fake Leo was standing in the doorway.', set: cls, sfx: [['thud', 'doorway', 1.1]], cam: frame(13, -9.3, { size: 'full', side: -12, low: 0.3 }),
+  shot({ line: 'The fake Leo was standing in the doorway.', set: cls, sfx: [['thud', 'doorway', 1.1]], cam: frame(13, -9.3, { size: 'full', side: 12, low: 0.12 }),
     act(lt, c) { copies(c.t, 'creep', 1); } });
-  shot({ line: 'Then the fake teacher.', set: cls, sfx: [['pop', 'teacher']], cam: frame(11.3, -9, { size: 'full', side: -12, low: 0.3 }),
+  shot({ line: 'Then the fake teacher.', set: cls, sfx: [['pop', 'teacher']], cam: frame(12, -9, { size: 'full', side: 12, low: 0.12, dist: 1.15 }),
     act(lt, c) { copies(c.t, 'creep', lt < c.w('teacher') ? 1 : 2); C.puff.at(lt - c.w('teacher'), [9.6, 0, -8.8]); } });
-  shot({ line: 'Then the fake mayor.', set: cls, sfx: [['pop', 'mayor']], cam: frame(13, -9, { size: 'wide', side: -8, low: 0.2, dist: 0.85 }),
+  shot({ line: 'Then the fake mayor.', set: cls, sfx: [['pop', 'mayor']], cam: frame(14, -9, { size: 'wide', side: 10, low: 0.15, dist: 0.85 }),
     act(lt, c) { copies(c.t, 'creep', lt < c.w('mayor') ? 2 : 3); C.puff.at(lt - c.w('mayor'), [16.4, 0, -8.8]); } });
   shot({ line: 'All smiling.', set: cls, cam: frame(13, -9, { size: 'close', side: 4, low: 0.4, dist: 1.6, push: 0.07 }),
     act(lt, c) { copies(c.t, 'creep'); } });
@@ -158,7 +159,7 @@ start(() => {
     act(lt, c) { copies(c.t, lt < c.w('froze') ? 'creep' : 'stare'); } });
   shot({ line: 'His face started glitching.', set: cls, sfx: [['tick', 'face'], ['tick', 'started'], ['tick', 'glitching'], ['pop', 'glitching', 0.6]], cam: frame(13, -9.3, { size: 'face', side: 10, push: 0.05 }),
     act(lt, c) { const [f] = copies(c.t, 'stare'); if (lt > c.w('glitching')) glitch(f, c.t); else if (lt > c.w('started')) glitch(f, c.t, 0.3); } });
-  shot({ line: 'Then all the copies flickered, sparkled, and disappeared.', set: cls, sfx: [['tick', 'flickered'], ['sparkle', 'sparkled'], ['whoosh', 'disappeared'], ['pop', 'disappeared', 0.6]], cam: frame(13, -9, { size: 'wide', side: -4, low: 0.15, dist: 0.85 }),
+  shot({ line: 'Then all the copies flickered, sparkled, and disappeared.', set: cls, sfx: [['tick', 'flickered'], ['sparkle', 'sparkled'], ['whoosh', 'disappeared'], ['pop', 'disappeared', 0.6]], cam: frame(14, -9, { size: 'wide', side: 10, low: 0.15, dist: 0.85 }),
     act(lt, c) { const tf = c.w('flickered'), ts = c.w('sparkled'), td = c.w('disappeared'), av = copies(c.t, lt < ts ? 'stare' : 'scream'), sps = [C.sp, C.sp2, C.sp3];
       av.forEach((a, i) => { if (lt > tf) glitch(a, c.t + i, 0.6); if (lt > tf && lt < td && Math.floor(c.t * 18 + i) % 3 === 0) a.root.visible = false; if (lt > ts) a.pose({ aL: [20, 70], aR: [20, 70] });
         sps[i].at(lt - ts - i * 0.06, [DOOR[i][0], 0, DOOR[i][1]]); const k = E.in(remap(lt, td, td + 0.3)); if (k >= 1) a.root.visible = false; else a.size(1 - k * 0.999); });
@@ -171,14 +172,14 @@ start(() => {
   // ───────── BUTTON: home at sunrise
   shot({ line: 'I walked home as the sun came up.', set: dawnSt, sfx: [['whoosh', 0, 0.6]], cam: { pos: [6, 4.4, 20], look: [0, 5.2, 2], fov: 60, blur: 0.15, push: 0.02 },
     act(lt, c) { M.jake.reset().place(-3 + lt * 2.4, 3.4, Math.PI / 2).walk(c.t, 0.8).setFace('happy'); } });
-  shot({ line: 'Mom opened the door and said,', set: living, cam: frame(12, -2, { size: 'full', side: -22 }),
-    act(lt, c) { L.mom.reset().place(10.5, -2.6, 0.9).pose('open', 0.6).setFace('smile').idle(c.t); L.jake.reset().place(13, -5 + remap(lt, 0, 0.8) * 2.4, -0.6).walk(c.t, lt < 0.8 ? 0.8 : 0).setFace('smile'); } });
-  shot({ line: 'Welcome home, buddy.', set: living, sfx: [['ding', 'buddy', 0.5]], cam: frame(10.5, -2.6, { size: 'close', side: 30, facing: 0.9 }),
-    act(lt, c) { L.mom.reset().place(10.5, -2.6, 0.9).pose('hug', 0.5).setFace(lt < c.w('buddy') + 0.35 ? 'say' : 'happy').idle(c.t); if (lt < c.w('buddy') + 0.35) L.mom.talk(c.t, 0.6); } });
-  shot({ line: 'I smiled.', set: living, cam: frame(13, -2.6, { size: 'face', side: -24, facing: -0.6 }),
-    act(lt, c) { L.jake.reset().place(13, -2.6, -0.6).setFace('happy').idle(c.t, 0.5); } });
-  shot({ line: 'Then I heard her voice again, from the kitchen.', set: living, sfx: [['pop', 'voice'], ['whoosh', 'kitchen', 0.6]], cam: frame(13, -2.6, { size: 'close', side: -10, facing: -0.6 }),
-    act(lt, c) { const v = c.w('voice'); L.jake.reset().place(13, -2.6, -0.6).setFace(lt < v ? 'happy' : 'shock').idle(c.t); if (lt > c.w('kitchen')) L.jake.head.rotation.y = 0.9 * E.out(remap(lt, c.w('kitchen'), c.w('kitchen') + 0.2)); L.bang.at(lt - v, L.jake, 2.5); } });
+  shot({ line: 'Mom opened the door and said,', set: living, cam: frame(9.5, -2, { size: 'full', side: -22 }),
+    act(lt, c) { L.mom.reset().place(8, -2.6, 0.9).pose('open', 0.6).setFace('smile').idle(c.t); L.jake.reset().place(10.5, -5 + remap(lt, 0, 0.8) * 2.4, -0.6).walk(c.t, lt < 0.8 ? 0.8 : 0).setFace('smile'); } });
+  shot({ line: 'Welcome home, buddy.', set: living, sfx: [['ding', 'buddy', 0.5]], cam: frame(8, -2.6, { size: 'close', side: 30, facing: 0.9 }),
+    act(lt, c) { L.mom.reset().place(8, -2.6, 0.9).pose('hug', 0.5).setFace(lt < c.w('buddy') + 0.35 ? 'say' : 'happy').idle(c.t); if (lt < c.w('buddy') + 0.35) L.mom.talk(c.t, 0.6); } });
+  shot({ line: 'I smiled.', set: living, cam: frame(10.5, -2.6, { size: 'face', side: -24, facing: -0.6 }),
+    act(lt, c) { L.jake.reset().place(10.5, -2.6, -0.6).setFace('happy').idle(c.t, 0.5); } });
+  shot({ line: 'Then I heard her voice again, from the kitchen.', set: living, sfx: [['pop', 'voice'], ['whoosh', 'kitchen', 0.6]], cam: frame(10.5, -2.6, { size: 'close', side: -10, facing: -0.6 }),
+    act(lt, c) { const v = c.w('voice'); L.jake.reset().place(10.5, -2.6, -0.6).setFace(lt < v ? 'happy' : 'shock').idle(c.t); if (lt > c.w('kitchen')) L.jake.head.rotation.y = 0.9 * E.out(remap(lt, c.w('kitchen'), c.w('kitchen') + 0.2)); L.bang.at(lt - v, L.jake, 2.5); } });
   shot({ line: 'Welcome home, sweetie.', set: kitchen, sfx: [['pop', 'sweetie'], ['thud', 'sweetie', 0.9]], cam: frame(-3, -1, { size: 'face', side: 6, low: 0.35, push: 0.06 }),
     act(lt, c) { const s = c.w('sweetie') + 0.3; K.fakeMom.reset().place(-3, -1, 0.1).setFace(lt < s ? 'say' : 'creep'); if (lt < s) K.fakeMom.talk(c.t, 0.5); } });
 });
