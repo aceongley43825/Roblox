@@ -12,7 +12,7 @@ FACES.pale = ['small', 'sad', 'wavy'];
 LIGHTS.dusk = { amb: 1.15, hemi: 0.9, sun: 1.5, dir: [10, 14, 12], sunColor: '#ffcf96', bg: '#f2b48a', exposure: 1.0 };
 LIGHTS.frozen = { amb: 1.1, hemi: 0.9, sun: 1.2, dir: [10, 14, 12], sunColor: '#cfe0ff', bg: '#9fb0c8', exposure: 1.0 };
 LIGHTS.hosp = { amb: 1.35, hemi: 1.0, sun: 1.0, dir: [-6, 18, 12], sunColor: '#f0f7ff', bg: '#dfeaf2', exposure: 1.0 };
-LIGHTS.night = { amb: 0.8, hemi: 0.6, sun: 0.9, dir: [-6, 16, 8], sunColor: '#a9bcff', bg: '#16203a', exposure: 1.0 };
+LIGHTS.night = { amb: 0.3, hemi: 0.22, sun: 0.45, dir: [-6, 16, 8], sunColor: '#7f96ff', bg: '#05081a', exposure: 0.6 };
 
 const SY = 1.6;          // stage floor height
 const TF = 40.0;         // the instant time stops: every frozen shot samples motion at this time, so poses match across cuts
@@ -35,7 +35,7 @@ function bird(seed) {
 start(() => {
   // ───────── TOWN SQUARE: stage at the back, crowd in front facing it (-z)
   const sq = { group: grp(), light: 'dusk', frozen: false, night: false };
-  const G = sq.group, duskSky = sky('#5466c0', '#ffbb8a'), nightSky = sky('#0a1434', '#33447e');
+  const G = sq.group, duskSky = sky('#5466c0', '#ffbb8a'), nightSky = sky('#03061a', '#111a3a');
   G.add(duskSky, nightSky, at(floor(220, 140, TEX.concrete('#d8ccb6'), 5), 0, 0, 0));
   const shops = [['BAKERY', '#f8c5c7', '#e84b6a'], ['BANK', '#fff0b8', '#c79a1e'], ['TOWN HALL', '#e9e3d6', '#2c5aa0'], ['DINER', '#bfe3ff', '#2f7de1'], ['BOOKS', '#d6f2c4', '#2e9e59'], ['PHARMACY', '#e4d0ff', '#7b3fc4']];
   shops.forEach((s, i) => G.add(at(building(15, 14 + (i % 2) * 4, 10, s[1], { sign: s[0], signFg: s[2], awning: s[2], windows: [2, 2], doorColor: s[2] }), (i - 2.5) * 16.5, 0, -17)));
@@ -217,6 +217,6 @@ start(() => {
       A.dad.reset().place(0.5, 7, lerp(Math.PI / 2, Math.PI, k)).setFace(k < 1 ? 'happy' : 'smile').idle(c.t); A.bro.reset().place(3.6, 7, -Math.PI / 2 - 0.3).setFace('grin').idle(c.t); } });
   shot({ line: 'I was gone.', set: sq, sfx: [['sad', 'gone', 0.7]], cam: { pos: [0.8, 5.6, 6.2], look: [1.4, 2.6, -0.6], fov: 54, blur: 0.4, push: 0.06 },
     act(lt, c) { square(c.t, false); trayPodium.visible = false; trayFloor.visible = true; A.mayor.reset().place(-3.5, -1.9, 0.4, SY).setFace('worried').idle(c.t); A.mayor.head.rotation.y += Math.sin(c.t * 2) * 0.6; } });
-  shot({ line: 'And nobody in town ever saw me again.', set: sq, light: 'night', sfx: [['whoosh', 0, 0.5], ['sad', 'again', 0.6]], cam: { pos: [0.5, 5.4, 14], look: [0.5, 3.6, 0], fov: 56, blur: 0.1, push: 0, to: { pos: [0.5, 17, 42], look: [0, 5, -2] }, ease: 'inOut' },
+  shot({ line: 'And nobody in town ever saw me again.', set: sq, light: 'night', sat: 0.85, sfx: [['whoosh', 0, 0.5], ['sad', 'again', 0.6]], cam: { pos: [0.5, 5.4, 14], look: [0.5, 3.6, 0], fov: 56, blur: 0.1, push: 0, to: { pos: [0.5, 17, 42], look: [0, 5, -2] }, ease: 'inOut' },
     act(lt, c) { sq.night = true; trayPodium.visible = false; trayFloor.visible = true; A.dad.reset().place(0.5, 5, Math.PI).setFace('sad').pose('slump', 0.5).idle(c.t, 0.4); A.bro.reset().place(2.6, 5.4, Math.PI + 0.3).setFace('sad').idle(c.t, 0.4); } });
 });
