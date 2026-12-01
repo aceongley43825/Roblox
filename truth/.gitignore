@@ -1,0 +1,13 @@
+node_modules/
+frames/
+snaps/
+*.log
+audio/*.wav
+/sheet.jpg
+/fix.jpg
+/beats.jpg
+/final_sheet.jpg
+qa/
+audio/take*.mp3
+audio/timings_take*.json
+r*.log
