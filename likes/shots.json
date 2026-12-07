@@ -1,0 +1,386 @@
+[
+ {
+  "i": 0,
+  "s": 0,
+  "e": 0.637,
+  "line": "In this town,"
+ },
+ {
+  "i": 1,
+  "s": 0.637,
+  "e": 1.623,
+  "line": "everyone has a number"
+ },
+ {
+  "i": 2,
+  "s": 1.623,
+  "e": 2.848,
+  "line": "floating above their head."
+ },
+ {
+  "i": 3,
+  "s": 2.848,
+  "e": 4.661,
+  "line": "It shows how many people like you."
+ },
+ {
+  "i": 4,
+  "s": 4.661,
+  "e": 5.557,
+  "line": "The higher your number,"
+ },
+ {
+  "i": 5,
+  "s": 5.557,
+  "e": 6.593,
+  "line": "the better your life."
+ },
+ {
+  "i": 6,
+  "s": 6.593,
+  "e": 8.286,
+  "line": "High numbers get free pizza,"
+ },
+ {
+  "i": 7,
+  "s": 8.286,
+  "e": 9.222,
+  "line": "the best seats,"
+ },
+ {
+  "i": 8,
+  "s": 9.222,
+  "e": 10.566,
+  "line": "and giant houses."
+ },
+ {
+  "i": 9,
+  "s": 10.566,
+  "e": 11.572,
+  "line": "My name is Sam,"
+ },
+ {
+  "i": 10,
+  "s": 11.572,
+  "e": 12.817,
+  "line": "and my number was one."
+ },
+ {
+  "i": 11,
+  "s": 12.817,
+  "e": 13.653,
+  "line": "Just one."
+ },
+ {
+  "i": 12,
+  "s": 13.653,
+  "e": 15.874,
+  "line": "I didn't even know who that one person was."
+ },
+ {
+  "i": 13,
+  "s": 15.874,
+  "e": 18.424,
+  "line": "At school, Chad had nine hundred ninety-nine."
+ },
+ {
+  "i": 14,
+  "s": 18.424,
+  "e": 20.226,
+  "line": "Everyone wanted to be his friend."
+ },
+ {
+  "i": 15,
+  "s": 20.226,
+  "e": 21.491,
+  "line": "When he walked down the hall,"
+ },
+ {
+  "i": 16,
+  "s": 21.491,
+  "e": 23.005,
+  "line": "people jumped out of his way."
+ },
+ {
+  "i": 17,
+  "s": 23.005,
+  "e": 24.319,
+  "line": "Then one day at lunch,"
+ },
+ {
+  "i": 18,
+  "s": 24.319,
+  "e": 24.847,
+  "line": "I tripped"
+ },
+ {
+  "i": 19,
+  "s": 24.847,
+  "e": 26.56,
+  "line": "and spilled my whole tray on him."
+ },
+ {
+  "i": 20,
+  "s": 26.56,
+  "e": 28.721,
+  "line": "The entire cafeteria went silent."
+ },
+ {
+  "i": 21,
+  "s": 28.721,
+  "e": 29.587,
+  "line": "Chad stood up,"
+ },
+ {
+  "i": 22,
+  "s": 29.587,
+  "e": 31.33,
+  "line": "wiped the spaghetti off his face,"
+ },
+ {
+  "i": 23,
+  "s": 31.33,
+  "e": 34.407,
+  "line": "and said, You just made the biggest mistake of your life."
+ },
+ {
+  "i": 24,
+  "s": 34.407,
+  "e": 36.021,
+  "line": "He pointed at me and shouted,"
+ },
+ {
+  "i": 25,
+  "s": 36.021,
+  "e": 37.335,
+  "line": "Nobody likes Sam!"
+ },
+ {
+  "i": 26,
+  "s": 37.335,
+  "e": 38.869,
+  "line": "My number started flickering."
+ },
+ {
+  "i": 27,
+  "s": 38.869,
+  "e": 40.841,
+  "line": "Everyone knows what happens at zero."
+ },
+ {
+  "i": 28,
+  "s": 40.841,
+  "e": 41.767,
+  "line": "You disappear."
+ },
+ {
+  "i": 29,
+  "s": 41.767,
+  "e": 43.679,
+  "line": "My hands started turning see-through."
+ },
+ {
+  "i": 30,
+  "s": 43.679,
+  "e": 45.322,
+  "line": "Then a girl in the corner stood up."
+ },
+ {
+  "i": 31,
+  "s": 45.322,
+  "e": 46.786,
+  "line": "It was Mia, the new kid."
+ },
+ {
+  "i": 32,
+  "s": 46.786,
+  "e": 48.32,
+  "line": "She said, I like Sam."
+ },
+ {
+  "i": 33,
+  "s": 48.32,
+  "e": 51.058,
+  "line": "He showed me where my classroom was on my first day."
+ },
+ {
+  "i": 34,
+  "s": 51.058,
+  "e": 52.453,
+  "line": "My number stopped flickering."
+ },
+ {
+  "i": 35,
+  "s": 52.453,
+  "e": 53.937,
+  "line": "Then a boy said, Me too."
+ },
+ {
+  "i": 36,
+  "s": 53.937,
+  "e": 55.341,
+  "line": "He let me borrow his pencil."
+ },
+ {
+  "i": 37,
+  "s": 55.341,
+  "e": 56.516,
+  "line": "Then another kid stood up."
+ },
+ {
+  "i": 38,
+  "s": 56.516,
+  "e": 57.183,
+  "line": "And another."
+ },
+ {
+  "i": 39,
+  "s": 57.183,
+  "e": 58.368,
+  "line": "My number jumped to ten,"
+ },
+ {
+  "i": 40,
+  "s": 58.368,
+  "e": 58.956,
+  "line": "then fifty,"
+ },
+ {
+  "i": 41,
+  "s": 58.956,
+  "e": 59.862,
+  "line": "then two hundred."
+ },
+ {
+  "i": 42,
+  "s": 59.862,
+  "e": 61.007,
+  "line": "Everyone was cheering."
+ },
+ {
+  "i": 43,
+  "s": 61.007,
+  "e": 62.85,
+  "line": "But Chad's number started dropping."
+ },
+ {
+  "i": 44,
+  "s": 62.85,
+  "e": 63.467,
+  "line": "Nine hundred."
+ },
+ {
+  "i": 45,
+  "s": 63.467,
+  "e": 64.085,
+  "line": "Five hundred."
+ },
+ {
+  "i": 46,
+  "s": 64.085,
+  "e": 64.871,
+  "line": "One hundred."
+ },
+ {
+  "i": 47,
+  "s": 64.871,
+  "e": 67.132,
+  "line": "Turns out, nobody actually liked Chad."
+ },
+ {
+  "i": 48,
+  "s": 67.132,
+  "e": 68.277,
+  "line": "They were just scared of him."
+ },
+ {
+  "i": 49,
+  "s": 68.277,
+  "e": 69.552,
+  "line": "His number hit one."
+ },
+ {
+  "i": 50,
+  "s": 69.552,
+  "e": 70.916,
+  "line": "He looked around and asked,"
+ },
+ {
+  "i": 51,
+  "s": 70.916,
+  "e": 71.813,
+  "line": "Who is the one?"
+ },
+ {
+  "i": 52,
+  "s": 71.813,
+  "e": 73.217,
+  "line": "I raised my hand and said,"
+ },
+ {
+  "i": 53,
+  "s": 73.217,
+  "e": 73.864,
+  "line": "It's me."
+ },
+ {
+  "i": 54,
+  "s": 73.864,
+  "e": 75.617,
+  "line": "Everyone deserves at least one."
+ },
+ {
+  "i": 55,
+  "s": 75.617,
+  "e": 77.519,
+  "line": "After school, I went to thank Mia."
+ },
+ {
+  "i": 56,
+  "s": 77.519,
+  "e": 79.192,
+  "line": "But there was no number above her head."
+ },
+ {
+  "i": 57,
+  "s": 79.192,
+  "e": 81.741,
+  "line": "The principal said there was no new kid named Mia."
+ },
+ {
+  "i": 58,
+  "s": 81.741,
+  "e": 84.968,
+  "line": "A girl named Mia vanished from this school ten years ago,"
+ },
+ {
+  "i": 59,
+  "s": 84.968,
+  "e": 86.462,
+  "line": "when her number hit zero."
+ },
+ {
+  "i": 60,
+  "s": 86.462,
+  "e": 87.438,
+  "line": "I turned around."
+ },
+ {
+  "i": 61,
+  "s": 87.438,
+  "e": 88.683,
+  "line": "Mia was waving at me."
+ },
+ {
+  "i": 62,
+  "s": 88.683,
+  "e": 90.565,
+  "line": "And above her head, a number appeared."
+ },
+ {
+  "i": 63,
+  "s": 90.565,
+  "e": 91.443,
+  "line": "One."
+ }
+]
